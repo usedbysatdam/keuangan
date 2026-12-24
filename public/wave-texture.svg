@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <pattern id="wave" width="600" height="360" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#e4e0d9" stroke-width="1.3" stroke-linecap="round">
+        <path d="M0 22 C100 0 200 0 300 22 S500 44 600 22" opacity=".55" />
+        <path d="M0 46 C110 58 190 58 300 46 S490 34 600 46" opacity=".32" stroke-width="1" />
+        <path d="M0 92 C100 72 200 72 300 92 S500 112 600 92" opacity=".5" />
+        <path d="M0 118 C110 130 190 130 300 118 S490 106 600 118" opacity=".28" stroke-width="1" />
+        <path d="M0 162 C100 140 200 140 300 162 S500 184 600 162" opacity=".48" />
+        <path d="M0 188 C110 200 190 200 300 188 S490 176 600 188" opacity=".26" stroke-width="1" />
+        <path d="M0 232 C100 212 200 212 300 232 S500 252 600 232" opacity=".46" />
+        <path d="M0 258 C110 270 190 270 300 258 S490 246 600 258" opacity=".26" stroke-width="1" />
+        <path d="M0 302 C100 282 200 282 300 302 S500 322 600 302" opacity=".44" />
+        <path d="M0 328 C110 340 190 340 300 328 S490 316 600 328" opacity=".26" stroke-width="1" />
+      </g>
+    </pattern>
+  </defs>
+  <rect width="600" height="360" fill="url(#wave)" />
+</svg>

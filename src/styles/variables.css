@@ -1,0 +1,96 @@
+/* EDUCRAZY design tokens — reference-led warm iOS surfaces + finance palette */
+:root {
+  /* Core surfaces */
+  --color-background: #f7f7f8;
+  --color-background-warm: #f8f7f5;
+  --color-surface: #ffffff;
+  --color-surface-raised: #fcfcfd;
+  --color-surface-muted: #f1f2f4;
+  --color-surface-soft: #f7f8fa;
+  --color-primary: #183b56;
+  --color-primary-strong: #102a3d;
+  --color-text: #17191f;
+  --color-text-soft: #4d545e;
+  --color-muted: #858a91;
+  --color-border: #e9eaed;
+  --color-border-strong: #dde0e5;
+
+  /* Finance category colors (used selectively) */
+  --finance-green: #18b66b;
+  --finance-red: #ef292f;
+  --finance-blue: #176ac7;
+  --finance-orange: #e83a2d;
+  --finance-cyan: #16a9d8;
+  --finance-teal: #11bdbb;
+  --finance-dark: #242424;
+
+  /* Supporting semantic colors */
+  --success: #128a50;
+  --success-soft: #e7f7ee;
+  --success-ink: #0d6b3d;
+  --danger: #d92027;
+  --danger-soft: #fdecec;
+  --warning: #c96a06;
+  --warning-soft: #fff4e3;
+  --info-soft: #eaf2ff;
+
+  /* Bill card gradients — each card keeps a clear category identity */
+  --bill-green: linear-gradient(135deg, #07a855 0%, #038b44 100%);
+  --bill-red: linear-gradient(135deg, #e50914 0%, #c1000a 100%);
+  --bill-blue: linear-gradient(135deg, #0456c8 0%, #023f99 100%);
+  --bill-orange: linear-gradient(135deg, #ee3124 0%, #cb1c11 100%);
+  --bill-sky: linear-gradient(135deg, #08aceb 0%, #0289c4 100%);
+  --bill-teal: linear-gradient(135deg, #07c5cd 0%, #00a1a9 100%);
+  --bill-dark: linear-gradient(145deg, #27272b 0%, #151518 100%);
+  --bill-charcoal: linear-gradient(145deg, #2e2f34 0%, #1c1d21 100%);
+  --bill-navy: linear-gradient(145deg, #324258 0%, #162233 100%);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), "Inter", "Segoe UI", system-ui, -apple-system,
+    sans-serif;
+  --font-mono: var(--font-geist-mono), "SFMono-Regular", Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-card: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* Shadows — soft, natural, never pure black */
+  --shadow-xs: 0 1px 2px rgba(23, 25, 31, 0.04);
+  --shadow-card: 0 16px 40px rgba(23, 25, 31, 0.06), 0 2px 8px rgba(23, 25, 31, 0.03);
+  --shadow-soft: 0 8px 24px rgba(23, 25, 31, 0.05), 0 1px 3px rgba(23, 25, 31, 0.03);
+  --shadow-float: 0 18px 44px rgba(23, 25, 31, 0.14), 0 4px 12px rgba(23, 25, 31, 0.06);
+  --shadow-modal: 0 28px 80px rgba(23, 25, 31, 0.22), 0 6px 18px rgba(23, 25, 31, 0.08);
+  --shadow-bill: 0 14px 30px rgba(23, 25, 31, 0.14), 0 3px 8px rgba(23, 25, 31, 0.08);
+
+  /* Layout */
+  --sidebar-w: 264px;
+  --topbar-h: 68px;
+  --content-max: 1180px;
+  --bottom-nav-h: 68px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-base: 260ms var(--ease-out);
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --sidebar-w: 240px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --sidebar-w: 0px;
+    --topbar-h: 60px;
+  }
+}

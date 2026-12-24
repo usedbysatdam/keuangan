@@ -1,0 +1,486 @@
+/* Finance responsive rules */
+
+@media (max-width: 900px) {
+  .finance-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .finance-controls {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .period-cluster {
+    flex: 1 1 210px;
+    justify-content: space-between;
+  }
+
+  .period-display {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tool-cluster {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .finance-header {
+    margin-bottom: 14px;
+  }
+
+  .finance-header h1 {
+    font-size: 28px;
+  }
+
+  .finance-controls__cluster {
+    height: 48px;
+    padding: 4px 5px;
+  }
+
+  .finance-controls__step {
+    width: 26px;
+    height: 32px;
+  }
+
+  .tool-cluster .icon-btn,
+  .tool-select {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tool-cluster__divider {
+    margin: 0 3px;
+  }
+
+  .period-display__title {
+    font-size: 13.5px;
+  }
+
+  .finance-tabs {
+    display: flex;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .finance-tab {
+    flex: 1 1 auto;
+    height: 38px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+
+  .finance-tab svg {
+    display: none;
+  }
+
+  .summary-card {
+    padding: 20px 20px 17px;
+    border-radius: 24px;
+  }
+
+  .summary-card__amount {
+    font-size: clamp(32px, 9.4vw, 44px);
+  }
+
+  .summary-card__progress {
+    margin-top: 15px;
+  }
+
+  .summary-card__divider {
+    margin: 14px 0 12px;
+  }
+
+  .summary-card__rows {
+    gap: 6px;
+  }
+
+  .summary-card__rows dd {
+    font-size: 14.5px;
+  }
+
+  .bill-section__heading {
+    align-items: center;
+  }
+
+  .bill-card {
+    gap: 0;
+    min-height: 70px;
+    padding: 11px 13px;
+    border-radius: 18px;
+  }
+
+  .bill-stack--wallet .bill-card {
+    min-height: 78px;
+    padding: 11px 13px 23px;
+  }
+
+  .bill-stack--wallet .bill-card:last-child {
+    min-height: 66px;
+    padding-bottom: 11px;
+  }
+
+  .bill-stack--wallet .bill-card + .bill-card {
+    margin-top: -13px;
+  }
+
+  .bill-card__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .bill-card__name {
+    font-size: 14.5px;
+  }
+
+  .bill-card__category {
+    font-size: 11.5px;
+  }
+
+  .bill-card__amount {
+    font-size: 14.5px;
+  }
+
+  .bill-card__status {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .bill-card__status svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .bill-stack {
+    gap: 9px;
+  }
+
+  .list-toolbar {
+    padding: 7px 8px 7px 12px;
+    border-radius: 22px;
+  }
+
+  .list-toolbar__search {
+    height: 36px;
+  }
+
+  .list-toolbar__add {
+    padding: 0 12px;
+  }
+
+  .filter-row {
+    gap: 6px;
+  }
+
+  .filter-chip {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .filter-row__spacer {
+    display: none;
+  }
+
+  .filter-row__summary {
+    width: 100%;
+    padding-left: 2px;
+  }
+
+  .tx-group {
+    padding: 2px 13px 4px;
+    border-radius: 22px;
+  }
+
+  .tx-row {
+    gap: 9px;
+  }
+
+  .tx-row__delete {
+    width: 30px;
+    height: 30px;
+    margin-right: -3px;
+  }
+
+  .tx-confirm {
+    padding-left: 45px;
+  }
+
+  .budget-hero {
+    padding: 20px 18px 18px;
+    border-radius: 24px;
+  }
+
+  .budget-hero__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .budget-hero__numbers {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .budget-hero__numbers strong {
+    font-size: 19px;
+  }
+
+  .budget-list {
+    padding: 2px 14px;
+  }
+
+  .budget-row {
+    padding: 14px 0;
+  }
+
+  .report-card {
+    padding: 17px 15px 16px;
+    border-radius: 24px;
+  }
+
+  .cash-chart {
+    height: 176px;
+    gap: 6px;
+  }
+
+  .cash-chart__bar {
+    width: 15px;
+  }
+
+  .report-insight {
+    padding: 14px 14px;
+  }
+
+  .finance-aside {
+    gap: 12px;
+  }
+
+  .aside-card {
+    padding: 16px 15px 14px;
+    border-radius: 22px;
+  }
+
+  .modal-body {
+    padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .modal-head h2 {
+    font-size: 20px;
+  }
+
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .calendar-list {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .tx-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tx-stat {
+    padding: 11px 13px;
+    border-radius: 18px;
+  }
+
+  .report-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-stat {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    grid-template-areas:
+      "icon label"
+      "icon value"
+      ". note";
+    column-gap: 11px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 20px;
+  }
+
+  .report-stat__icon {
+    grid-area: icon;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 0;
+  }
+
+  .report-stat p {
+    grid-area: label;
+    align-self: end;
+  }
+
+  .report-stat strong {
+    grid-area: value;
+    align-self: start;
+    margin-top: 0;
+    font-size: 19px;
+  }
+
+  .report-stat small {
+    grid-area: note;
+    margin-top: 3px;
+  }
+}
+
+@media (max-width: 560px) {
+  .entry-form .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-actions .btn {
+    flex: 1;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .finance-page {
+    padding-bottom: 88px;
+  }
+
+  .summary-card {
+    padding: 18px 16px 15px;
+  }
+
+  .summary-card__eye {
+    width: 34px;
+    height: 34px;
+  }
+
+  .summary-card__badge {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .bill-card__main {
+    gap: 10px;
+  }
+
+  .bill-card__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+  }
+
+  .bill-card__name {
+    font-size: 14px;
+  }
+
+  .bill-card__amount {
+    font-size: 14px;
+  }
+
+  .bill-card--compact .bill-card__right {
+    gap: 7px;
+  }
+
+  .bill-card--compact .bill-card__status {
+    padding: 0 7px;
+  }
+
+  .report-card__head {
+    gap: 8px;
+  }
+
+  .report-card__head h2 {
+    font-size: 15.5px;
+  }
+
+  .chart-legend {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .modal-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .calendar-card {
+    padding: 11px 9px 12px;
+  }
+
+  .calendar-grid {
+    gap: 2px;
+  }
+
+  .cal-day {
+    min-height: 36px;
+    padding-top: 5px;
+    border-radius: 11px;
+  }
+
+  .cal-bill {
+    padding: 8px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .finance-controls {
+    gap: 6px;
+  }
+
+  .finance-controls__cluster {
+    height: 46px;
+  }
+
+  .finance-unified-pill {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .finance-tab {
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .bill-card__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .bill-card__name {
+    font-size: 13.5px;
+  }
+
+  .bill-card__amount {
+    font-size: 13.5px;
+  }
+
+  .bill-card__status {
+    padding: 0 7px;
+    font-size: 10.5px;
+  }
+
+  .budget-hero__numbers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .report-card__head {
+    flex-wrap: wrap;
+  }
+
+  .tx-confirm {
+    padding-left: 0;
+  }
+}
