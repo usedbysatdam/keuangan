@@ -42,9 +42,11 @@ const NEXT_MODULES = [
   {
     href: "/learning",
     title: "Belajar terarah",
-    description: "Materi singkat, kuis, dan target belajar mingguan.",
+    description: "Jalur terkurasi, kuis, dan target mingguan.",
     icon: "book-open",
     tile: "soft-blue",
+    badge: "Aktif",
+    active: true,
   },
   {
     href: "/productivity",
@@ -52,6 +54,7 @@ const NEXT_MODULES = [
     description: "To-do harian dan pengingat deadline kuliah.",
     icon: "receipt-text",
     tile: "soft-teal",
+    badge: "Segera",
   },
   {
     href: "/rewards",
@@ -59,6 +62,7 @@ const NEXT_MODULES = [
     description: "Streak, pencapaian, dan hadiah untuk kebiasaan sehat.",
     icon: "gift",
     tile: "soft-orange",
+    badge: "Segera",
   },
 ];
 
@@ -102,8 +106,8 @@ export default function DashboardPageClient() {
             Halo, {user.shortName}. <span>Mau bereskan apa hari ini?</span>
           </h1>
           <p className="dash-hero__desc">
-            Tagihan dan arus kasmu sudah tercatat. Modul belajar, tugas, dan hadiah menyusul di
-            tahap berikutnya.
+            Tagihan dan arus kasmu sudah tercatat. Modul belajar sudah aktif; tugas dan
+            hadiah menyusul di tahap berikutnya.
           </p>
         </div>
         <div className="dash-hero__actions">
@@ -306,12 +310,12 @@ export default function DashboardPageClient() {
         <section className="dash-card dash-card--modules surface-card" aria-labelledby="dash-modules-title">
           <div className="dash-card__head">
             <div>
-              <p className="dash-card__kicker">Tahap berikutnya</p>
-              <h2 id="dash-modules-title">Modul yang sedang disiapkan</h2>
+              <p className="dash-card__kicker">Status modul</p>
+              <h2 id="dash-modules-title">Belajar aktif, modul lain menyusul</h2>
             </div>
             <span className="pill pill--muted">
               <ListChecks aria-hidden="true" />
-              Roadmap
+              Modul
             </span>
           </div>
 
@@ -324,7 +328,13 @@ export default function DashboardPageClient() {
                     <strong>{module.title}</strong>
                     <small>{module.description}</small>
                   </span>
-                  <span className="dash-module__badge">Segera</span>
+                  <span
+                    className={`dash-module__badge${
+                      module.active ? " is-active" : ""
+                    }`}
+                  >
+                    {module.badge}
+                  </span>
                   <ChevronRight className="dash-module__chevron" aria-hidden="true" />
                 </Link>
               </li>

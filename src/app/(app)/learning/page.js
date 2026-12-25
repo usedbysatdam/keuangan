@@ -1,32 +1,13 @@
-import ModuleRoadmap from "@/components/shared/ModuleRoadmap";
+import LearningPageClient from "@/components/learning/LearningPageClient";
+import { toDateKey } from "@/lib/utils/date";
 
 export const metadata = {
   title: "Belajar",
-  description: "Rencana modul belajar EDUCRAZY: materi singkat, kuis, dan target mingguan.",
+  description:
+    "Modul belajar EDUCRAZY: jalur terkurasi, kuis dengan ulangan berkala, dan target mingguan yang terhubung ke XP dan streak.",
 };
 
 export default function LearningPage() {
-  return (
-    <ModuleRoadmap
-      eyebrow="Modul belajar"
-      title="Belajar terarah, bukan tumpukan materi."
-      lead="EDUCRAZY menyiapkan jalur belajar singkat seputar literasi keuangan, manajemen waktu, dan keterampilan kuliah. Setiap sesi dirancang selesai dalam 10–15 menit."
-      icon="graduation-cap"
-      tile="soft-blue"
-      planned={[
-        {
-          title: "Jalur belajar terkurasi",
-          text: "Materi disusun bertahap dari dasar sampai studi kasus, dengan penanda selesai per sesi.",
-        },
-        {
-          title: "Kuis & pengulangan",
-          text: "Kuis pendek setelah tiap materi, lalu soal diulang secara berkala agar konsepnya menempel.",
-        },
-        {
-          title: "Target belajar mingguan",
-          text: "Target realistis yang terhubung ke XP dan streak, tanpa mengorbankan waktu istirahat.",
-        },
-      ]}
-    />
-  );
+  const todayKey = toDateKey(new Date());
+  return <LearningPageClient todayKey={todayKey} />;
 }

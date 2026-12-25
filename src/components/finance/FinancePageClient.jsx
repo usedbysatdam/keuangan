@@ -31,7 +31,7 @@ import CalendarModal from "./CalendarModal";
 export default function FinancePageClient() {
   const finance = useFinance();
   const { toast } = useToast();
-  const { todayKey, toggleBillPaid } = finance;
+  const { todayKey, toggleBillPaid, deleteBill } = finance;
 
   const [activeTab, setActiveTab] = useState("overview");
   const [periodMode, setPeriodMode] = useState("month");
@@ -117,6 +117,17 @@ export default function FinancePageClient() {
         : `${bill.name} · ${formatRupiah(bill.amount)} tercatat sebagai pengeluaran.`,
     });
   };
+  
+  const handleDeleteBill = (bill) => {
+    if (window.confirm(`Hapus tagihan ${bill.name}?`)) {
+      deleteBill(bill);
+      toast({
+        tone: "error",
+        title: "Tagihan dihapus",
+        description: `${bill.name} berhasil dihapus`,
+      });
+    }
+  };
 
   const openAdd = (mode = "transaction") => {
     setAddInitialMode(mode === "bill" || mode === "chat" ? mode : "transaction");
@@ -200,6 +211,7 @@ export default function FinancePageClient() {
                 compact={compact}
                 onTogglePaid={handleTogglePaid}
                 onOpenAdd={openAdd}
+                onDeleteBill={handleDeleteBill}
               />
             ) : null}
 

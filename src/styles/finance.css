@@ -534,9 +534,12 @@
 }
 
 .bill-stack--wallet {
+  --bill-card-h: 282px;
+  --bill-peek: 78px;
+  --bill-stack-overlap: calc(var(--bill-card-h) - var(--bill-peek));
   gap: 0;
-  padding: 2px 0 8px;
-  border-radius: 22px;
+  padding: 4px 0 16px;
+  border-radius: 26px;
 }
 
 .bill-card {
@@ -547,13 +550,15 @@
   padding: 13px 15px;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 19px;
+  border-radius: 22px;
   color: #fff;
   cursor: pointer;
-  box-shadow: 0 -7px 16px rgba(10, 12, 18, 0.24), 0 -1px 3px rgba(10, 12, 18, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  box-shadow: 0 -10px 22px rgba(10, 12, 18, 0.24), 0 -2px 5px rgba(10, 12, 18, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   will-change: transform;
-  transition: margin 220ms var(--ease-out), padding 220ms var(--ease-out);
+  transition: margin-bottom 460ms cubic-bezier(0.32, 0.72, 0, 1),
+    height 460ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 320ms var(--ease-out),
+    border-radius 320ms var(--ease-out);
 }
 
 .bill-card__main {
@@ -563,44 +568,246 @@
   width: 100%;
 }
 
+/* Wallet deck: each bill is a credit card. Only the top strip stays visible
+   under the next card; the active card opens to its full card face. */
 .bill-stack--wallet .bill-card {
-  min-height: 82px;
-  padding: 12px 15px 26px;
-  border-radius: 19px;
+  height: var(--bill-card-h);
+  min-height: var(--bill-card-h);
+  padding: 18px 20px 16px;
+  border-radius: 26px;
+  justify-content: flex-start;
+  box-shadow: 0 -18px 34px rgba(8, 10, 16, 0.24), 0 -4px 10px rgba(8, 10, 16, 0.14),
+    0 10px 22px rgba(8, 10, 16, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 .bill-stack--wallet .bill-card:first-child {
-  box-shadow: 0 4px 16px rgba(15, 18, 25, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  box-shadow: 0 18px 38px rgba(15, 18, 25, 0.14), 0 3px 8px rgba(15, 18, 25, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.46), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
-.bill-stack--wallet .bill-card:last-child {
-  min-height: 70px;
-  padding-bottom: 13px;
+.bill-stack--wallet .bill-card:last-child:not(.is-expanded) {
+  height: var(--bill-peek);
+  min-height: var(--bill-peek);
 }
 
 .bill-stack--wallet .bill-card + .bill-card {
-  margin-top: -15px;
+  margin-top: calc(var(--bill-peek) - var(--bill-card-h));
+}
+
+.bill-stack--wallet .bill-card:hover:not(.is-expanded) {
+  box-shadow: 0 -20px 38px rgba(8, 10, 16, 0.3), 0 -5px 12px rgba(8, 10, 16, 0.18),
+    0 12px 26px rgba(8, 10, 16, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 
 .bill-stack--wallet .bill-card.is-expanded {
-  min-height: 98px;
-  padding-bottom: 14px;
-  margin-bottom: 18px;
+  height: var(--bill-card-h);
+  min-height: var(--bill-card-h);
+  margin-bottom: calc(var(--bill-stack-overlap) + 8px);
+  box-shadow: 0 26px 50px rgba(8, 10, 16, 0.3), 0 6px 14px rgba(8, 10, 16, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.bill-stack--wallet .bill-card.is-expanded:last-child {
+  margin-bottom: 0;
+}
+
+/* Bill pass face: identity, stamp, and fields vary by bill type -------- */
+.bill-card__motif {
+  position: absolute;
+  right: -20px;
+  bottom: -18px;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+  width: 148px;
+  height: 148px;
+  color: rgba(255, 255, 255, 0.11);
+  transform: rotate(var(--bill-motif-rotate, -8deg));
+  pointer-events: none;
+}
+
+.bill-card__motif svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bill-card--pat-energy {
+  --bill-motif-rotate: 10deg;
+}
+
+.bill-card--pat-signal {
+  --bill-motif-rotate: -4deg;
+}
+
+.bill-card--pat-spark {
+  --bill-motif-rotate: -12deg;
+}
+
+.bill-card--pat-care {
+  --bill-motif-rotate: 6deg;
+}
+
+.bill-card--pat-home {
+  --bill-motif-rotate: 0deg;
+}
+
+.bill-card--pat-study {
+  --bill-motif-rotate: -10deg;
+}
+
+.bill-card--pat-lane {
+  --bill-motif-rotate: 5deg;
+}
+
+.bill-card--pat-spotlight {
+  --bill-motif-rotate: 12deg;
+}
+
+.bill-card--pat-ledger {
+  --bill-motif-rotate: -6deg;
+}
+
+.bill-card__main,
+.bill-card__details,
+.bill-card__fields,
+.bill-card__drawer {
+  position: relative;
+  z-index: 1;
+}
+
+.bill-card__details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 18px;
+}
+
+.bill-card__meta--primary {
+  flex: 1 1 auto;
+}
+
+.bill-card__meta--primary strong {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.bill-card__stamp {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 46px;
+  height: 46px;
+  border: 1px dashed rgba(255, 255, 255, 0.56);
+  border-radius: 50%;
+  background: rgba(9, 12, 18, 0.18);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.07);
+  transform: rotate(-7deg);
+}
+
+.bill-card__stamp b {
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 760;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.bill-card__stamp small {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.bill-card__fields {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  min-width: 0;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.26);
+}
+
+.bill-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bill-card__meta--due {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.bill-card__meta small {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.bill-card__meta strong {
+  overflow: hidden;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 690;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .bill-card__drawer {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-top: 10px;
-  padding-top: 9px;
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-top: auto;
+  padding-top: 10px;
+  overflow: hidden;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
   color: rgba(255, 255, 255, 0.85);
   font-size: 11.5px;
   font-weight: 540;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.bill-card.is-expanded .bill-card__drawer {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.bill-card__drawer > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .bill-card__drawer-btn {
+  flex: 0 0 auto;
   margin-left: auto;
   padding: 4px 10px;
   border-radius: 999px;
@@ -615,19 +822,24 @@
   background: rgba(0, 0, 0, 0.52);
 }
 
-/* Curved glossy sheen + subtle bottom seam vignette like physical stacked cards */
+/* Diagonal security-print sheen like a bill voucher, not a bank card */
 .bill-card::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: radial-gradient(
-      115% 120% at 88% -15%,
+      120% 130% at 88% -12%,
       rgba(255, 255, 255, 0.24) 0%,
-      rgba(255, 255, 255, 0.06) 44%,
+      rgba(255, 255, 255, 0.06) 42%,
       rgba(0, 0, 0, 0) 62%
     ),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.14) 100%);
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.055) 0 1px,
+      rgba(255, 255, 255, 0) 1px 9px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.15) 100%);
   pointer-events: none;
 }
 
@@ -669,7 +881,6 @@
 
 .bill-card.is-paid {
   background: var(--bill-charcoal);
-  box-shadow: 0 -7px 16px rgba(8, 10, 14, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .bill-card.is-paid::before {
@@ -784,6 +995,44 @@
   color: #b9121a;
   background: #fff;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+/* Status + delete row on bill card */
+.bill-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Delete button on bill card */
+.bill-card__delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  background: rgba(12, 14, 18, 0.68);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+.bill-card__delete:hover {
+  background: #b9121a;
+  color: #fff;
+}
+.bill-card__delete:active {
+  transform: scale(0.95);
+}
+.bill-card__delete svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.8;
 }
 
 /* Compact display mode */

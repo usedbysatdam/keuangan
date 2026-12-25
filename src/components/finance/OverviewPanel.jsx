@@ -30,7 +30,7 @@ export default function OverviewPanel({
               onTogglePaid={onTogglePaid}
             />
             <p className="bill-section__hint">
-              Ketuk lencana waktu pada kartu untuk menandai lunas atau membatalkannya.
+              Ketuk kartu untuk membuka atau menumpuknya kembali. Ketuk lencana waktu untuk menandai lunas.
             </p>
           </>
         ) : (

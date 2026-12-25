@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createId } from "@/lib/utils/id";
 import { toDateKey } from "@/lib/utils/date";
 import {
@@ -10,6 +18,12 @@ import {
   resolveTransactionCategory,
 } from "./finance-data";
 import { createInitialFinanceState } from "./finance-seed";
+import {
+  mergeFinanceState,
+  pullRemoteFinance,
+  pushLocalFinance,
+  getLinkedChatId,
+} from "./finance-sync";
 
 const STORAGE_KEY = "educrazy.finance.v1";
 const FinanceContext = createContext(null);
@@ -79,6 +93,8 @@ export function FinanceProvider({ children, initialState, todayKey }) {
   const [state, setState] = useState(initialState);
   const [hydrated, setHydrated] = useState(false);
   const today = todayKey || toDateKey();
+  const [synced, setSynced] = useState(false);
+  const pushTimer = useRef(null);
 
   // Restore local state after mount. Server HTML always uses fresh seed data.
   useEffect(() => {
@@ -104,6 +120,49 @@ export function FinanceProvider({ children, initialState, todayKey }) {
       // Storage can be unavailable in private mode; in-memory state still works.
     }
   }, [state, hydrated]);
+
+  // Pull remote rows after mount (one-time). Local edits win on id conflicts;
+  // rows only on Supabase (e.g. from Telegram bot) are appended.
+  useEffect(() => {
+    if (!hydrated) return;
+    let cancelled = false;
+    (async () => {
+      const remote = await pullRemoteFinance();
+      if (!remote || cancelled) {
+        setSynced(true);
+        return;
+      }
+      setState((prev) => mergeFinanceState(prev, remote));
+      setSynced(true);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrated]);
+
+  // Poll for new remote rows so bot-captured transactions show live.
+  useEffect(() => {
+    if (!synced) return;
+    const interval = window.setInterval(async () => {
+      const remote = await pullRemoteFinance();
+      if (!remote) return;
+      setState((prev) => mergeFinanceState(prev, remote));
+    }, 20000);
+    return () => window.clearInterval(interval);
+  }, [synced]);
+
+  // Debounced push on every local change so Telegram reminders stay fresh.
+  useEffect(() => {
+    if (!hydrated || !synced) return;
+    if (pushTimer.current) window.clearTimeout(pushTimer.current);
+    pushTimer.current = window.setTimeout(async () => {
+      const chatId = await getLinkedChatId();
+      await pushLocalFinance(state, chatId);
+    }, 1500);
+    return () => {
+      if (pushTimer.current) window.clearTimeout(pushTimer.current);
+    };
+  }, [state, hydrated, synced]);
 
   const addTransaction = useCallback((input) => {
     const type = input.type === "income" ? "income" : "expense";
@@ -145,6 +204,14 @@ export function FinanceProvider({ children, initialState, todayKey }) {
           : prev.bills,
       };
     });
+  }, []);
+
+  const deleteBill = useCallback((billId) => {
+    setState((prev) => ({
+      ...prev,
+      bills: prev.bills.filter((bill) => bill.id !== billId),
+      transactions: prev.transactions.filter((tx) => tx.billId !== billId),
+    }));
   }, []);
 
   const toggleBillPaid = useCallback((billId) => {
@@ -248,6 +315,7 @@ export function FinanceProvider({ children, initialState, todayKey }) {
       hydrated,
       addTransaction,
       deleteTransaction,
+      deleteBill,
       toggleBillPaid,
       addBill,
       updateBudget,
@@ -259,6 +327,7 @@ export function FinanceProvider({ children, initialState, todayKey }) {
       hydrated,
       addTransaction,
       deleteTransaction,
+      deleteBill,
       toggleBillPaid,
       addBill,
       updateBudget,

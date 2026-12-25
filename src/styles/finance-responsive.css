@@ -115,18 +115,65 @@
     border-radius: 18px;
   }
 
+  .bill-stack--wallet {
+    --bill-card-h: 224px;
+    --bill-peek: 68px;
+  }
+
   .bill-stack--wallet .bill-card {
-    min-height: 78px;
-    padding: 11px 13px 23px;
+    padding: 13px 14px 12px;
+    border-radius: 24px;
   }
 
-  .bill-stack--wallet .bill-card:last-child {
-    min-height: 66px;
-    padding-bottom: 11px;
+  .bill-card__details {
+    gap: 10px;
+    margin-top: 12px;
   }
 
-  .bill-stack--wallet .bill-card + .bill-card {
-    margin-top: -13px;
+  .bill-card__meta--primary strong {
+    font-size: 12.5px;
+  }
+
+  .bill-card__stamp {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bill-card__stamp b {
+    font-size: 12.5px;
+  }
+
+  .bill-card__stamp small {
+    font-size: 6px;
+  }
+
+  .bill-card__fields {
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+
+  .bill-card__meta small {
+    font-size: 8.5px;
+    letter-spacing: 0.09em;
+  }
+
+  .bill-card__meta strong {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .bill-card__motif {
+    right: -16px;
+    bottom: -14px;
+    width: 112px;
+    height: 112px;
+  }
+
+  .bill-card__drawer {
+    margin-top: auto;
+    padding-top: 7px;
+    font-size: 11px;
   }
 
   .bill-card__icon {

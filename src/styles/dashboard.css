@@ -598,6 +598,11 @@
   white-space: nowrap;
 }
 
+.dash-module__badge.is-active {
+  color: var(--success-ink);
+  background: var(--success-soft);
+}
+
 .dash-module__chevron {
   width: 16px;
   height: 16px;

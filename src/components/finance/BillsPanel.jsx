@@ -20,6 +20,7 @@ export default function BillsPanel({
   compact,
   onTogglePaid,
   onOpenAdd,
+  onDeleteBill,
 }) {
   const [query, setQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
@@ -104,6 +105,7 @@ export default function BillsPanel({
           todayKey={todayKey}
           compact={compact}
           onTogglePaid={onTogglePaid}
+          onDeleteBill={onDeleteBill}
         />
       ) : hasAnyInPeriod ? (
         <div className="surface-card">

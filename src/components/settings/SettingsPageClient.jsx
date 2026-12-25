@@ -7,8 +7,10 @@ import {
   CircleCheck,
   Download,
   FlaskConical,
+  Link as LinkIcon,
   Lock,
   RotateCcw,
+  Send,
   ShieldCheck,
   UserRound,
   WalletCards,
@@ -50,6 +52,9 @@ export default function SettingsPageClient() {
   const { bills, transactions, budgets, resetDemoData, todayKey } = useFinance();
   const { toast } = useToast();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [chatId, setChatId] = useState("");
+  const [chatIdStatus, setChatIdStatus] = useState("");
+  const [linking, setLinking] = useState(false);
   const user = DEMO_USER;
 
   const handleExport = () => {
@@ -93,6 +98,31 @@ export default function SettingsPageClient() {
       description: "Tagihan, transaksi, dan anggaran kembali ke kondisi awal.",
       tone: "success",
     });
+  };
+
+  const handleLinkTelegram = async () => {
+    const value = chatId.trim();
+    if (!value) {
+      toast({ title: "Chat ID kosong", description: "Masukkan Chat ID dari bot Telegram.", tone: "danger" });
+      return;
+    }
+    setLinking(true);
+    try {
+      const res = await fetch("/api/telegram/link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: Number(value) }),
+      });
+      if (!res.ok) throw new Error("Gagal menghubungkan");
+      setChatIdStatus("connected");
+      setChatId("");
+      toast({ title: "Telegram terhubung", description: `Chat ID ${value} sudah terhubung.`, tone: "success" });
+    } catch {
+      setChatIdStatus("error");
+      toast({ title: "Gagal menghubungkan", description: "Pastikan server berjalan dan chat_id valid.", tone: "danger" });
+    } finally {
+      setLinking(false);
+    }
   };
 
   return (
@@ -216,6 +246,51 @@ export default function SettingsPageClient() {
             <span>
               Kunci penyimpanan: <code>educrazy.finance.v1</code>. Data tidak dikirim ke server mana
               pun pada fase demo ini.
+            </span>
+          </p>
+        </section>
+
+        <section className="settings-card surface-card settings-card--telegram" aria-labelledby="settings-telegram-title">
+          <div className="settings-card__head">
+            <div>
+              <h2 id="settings-telegram-title">Telegram Bot</h2>
+              <p>Hubungkan bot untuk mencatat pengeluaran dan menerima pengingat tagihan.</p>
+            </div>
+            <Send aria-hidden="true" className="settings-card__glyph" />
+          </div>
+
+          <div className="settings-telegram-form">
+            <label htmlFor="telegram-chat-id" className="settings-label">
+              Chat ID Telegram
+            </label>
+            <div className="settings-telegram-row">
+              <input
+                id="telegram-chat-id"
+                type="text"
+                inputMode="numeric"
+                className="input"
+                placeholder="Contoh: 123456789"
+                value={chatId}
+                onChange={(event) => setChatId(event.target.value)}
+              />
+              <button
+                type="button"
+                className="btn btn--soft"
+                onClick={handleLinkTelegram}
+                disabled={linking}
+              >
+                <LinkIcon aria-hidden="true" />
+                {linking ? "Menghubungkan..." : "Hubungkan"}
+              </button>
+            </div>
+          </div>
+
+          <p className="settings-note">
+            <Send aria-hidden="true" />
+            <span>
+              Kirim <code>/start</code> ke bot Telegram untuk melihat Chat ID kamu. Setelah
+              terhubung, pesan seperti <code>kopi 20rb</code> akan masuk ke transaksi keuangan.
+              Pengingat tagihan dikirim otomatis untuk jatuh tempo dalam 2 hari.
             </span>
           </p>
         </section>
