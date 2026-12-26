@@ -27,11 +27,12 @@ import FinanceAside from "./FinanceAside";
 import FloatingDock from "./FloatingDock";
 import AddEntryModal from "./AddEntryModal";
 import CalendarModal from "./CalendarModal";
+import ReceiptScanner from "@/features/finance/receipt-scanner/components/ReceiptScanner";
 
 export default function FinancePageClient() {
   const finance = useFinance();
   const { toast } = useToast();
-  const { todayKey, toggleBillPaid, deleteBill } = finance;
+  const { todayKey, toggleBillPaid, deleteBill, adoptServerTransaction } = finance;
 
   const [activeTab, setActiveTab] = useState("overview");
   const [periodMode, setPeriodMode] = useState("month");
@@ -44,6 +45,8 @@ export default function FinancePageClient() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [addInitialMode, setAddInitialMode] = useState("transaction");
+  const [scanOpen, setScanOpen] = useState(false);
+  const [lastSavedReceiptId, setLastSavedReceiptId] = useState(null);
 
   const weekRange = useMemo(
     () => getWeekRange(todayKey, weekOffset),
@@ -145,6 +148,41 @@ export default function FinancePageClient() {
     });
   };
 
+  const openScan = () => {
+    setAddOpen(false);
+    setLastSavedReceiptId(null);
+    setScanOpen(true);
+  };
+
+  const handleReceiptSaved = (transaction) => {
+    if (!transaction) return;
+    const adopted = adoptServerTransaction(transaction);
+    if (adopted) setLastSavedReceiptId(adopted.id);
+  };
+
+  const handleViewReceiptTransaction = (transactionRef) => {
+    const transactionId =
+      typeof transactionRef === "string" ? transactionRef : transactionRef?.id;
+    if (!transactionId) {
+      setScanOpen(false);
+      return;
+    }
+    const inlineDate =
+      typeof transactionRef === "object" && typeof transactionRef?.date === "string"
+        ? transactionRef.date
+        : "";
+    const saved = finance.transactions.find((tx) => tx.id === transactionId);
+    const date = inlineDate || saved?.date || "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      setPeriodMode("month");
+      setWeekOffset(0);
+      setPeriod(date.slice(0, 7));
+    }
+    setLastSavedReceiptId(transactionId);
+    setScanOpen(false);
+    goToTab("transactions");
+  };
+
   return (
     <div className="finance-page" id="finance-page-top">
       <FinanceHeader
@@ -187,6 +225,7 @@ export default function FinancePageClient() {
                 onToggleHidden={() => setAmountsHidden((value) => !value)}
                 onTogglePaid={handleTogglePaid}
                 onOpenAdd={openAdd}
+                onOpenScan={openScan}
                 onOpenCalendar={() => setCalendarOpen(true)}
                 periodCaption={periodCaption}
               />
@@ -197,6 +236,8 @@ export default function FinancePageClient() {
                 transactions={viewTransactions}
                 todayKey={todayKey}
                 onOpenAdd={openAdd}
+                onOpenScan={openScan}
+                highlightId={lastSavedReceiptId}
                 periodCaption={periodCaption}
               />
             ) : null}
@@ -231,6 +272,7 @@ export default function FinancePageClient() {
       <FloatingDock
         compact={compact}
         onOpenCalendar={() => setCalendarOpen(true)}
+        onOpenScan={openScan}
         onAdd={(mode) => openAdd(mode)}
         onToggleCompact={() => setCompact((value) => !value)}
         onGoTab={goToTab}
@@ -241,6 +283,14 @@ export default function FinancePageClient() {
         onClose={() => setAddOpen(false)}
         initialMode={addInitialMode}
         period={selectedMonth}
+        onOpenScan={openScan}
+      />
+
+      <ReceiptScanner
+        open={scanOpen}
+        onClose={() => setScanOpen(false)}
+        onSaved={handleReceiptSaved}
+        onViewTransaction={handleViewReceiptTransaction}
       />
 
       <CalendarModal

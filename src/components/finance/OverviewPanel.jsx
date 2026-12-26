@@ -14,10 +14,16 @@ export default function OverviewPanel({
   onToggleHidden,
   onTogglePaid,
   onOpenAdd,
+  onOpenScan,
 }) {
   return (
     <div className="finance-panel">
-      <SummaryCard summary={summary} hidden={hidden} onToggleHidden={onToggleHidden} />
+      <SummaryCard
+        summary={summary}
+        hidden={hidden}
+        onToggleHidden={onToggleHidden}
+        onOpenScan={onOpenScan}
+      />
 
       <section className="bill-section" aria-label="Daftar tagihan">
         {bills.length > 0 ? (

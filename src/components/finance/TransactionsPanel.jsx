@@ -6,6 +6,7 @@ import {
   ArrowDownLeft,
   ArrowUpRight,
   Plus,
+  ScanLine,
   Search,
   Trash2,
   Wallet,
@@ -25,7 +26,14 @@ const TYPE_FILTERS = [
   { id: "income", label: "Pemasukan" },
 ];
 
-export default function TransactionsPanel({ transactions, todayKey, onOpenAdd, periodCaption }) {
+export default function TransactionsPanel({
+  transactions,
+  todayKey,
+  onOpenAdd,
+  onOpenScan,
+  highlightId,
+  periodCaption,
+}) {
   const { deleteTransaction } = useFinance();
   const { toast } = useToast();
   const [typeFilter, setTypeFilter] = useState("all");
@@ -138,6 +146,17 @@ export default function TransactionsPanel({ transactions, todayKey, onOpenAdd, p
             </button>
           ) : null}
         </div>
+        {onOpenScan ? (
+          <button
+            type="button"
+            className="btn btn--soft btn--sm list-toolbar__scan"
+            onClick={onOpenScan}
+            aria-label="Scan struk belanja"
+          >
+            <ScanLine aria-hidden="true" />
+            <span>Scan Struk</span>
+          </button>
+        ) : null}
         <button
           type="button"
           className="btn btn--primary btn--sm list-toolbar__add"
@@ -197,7 +216,12 @@ export default function TransactionsPanel({ transactions, todayKey, onOpenAdd, p
                   const confirming = pendingDelete === tx.id;
                   const isIncome = tx.type === "income";
                   return (
-                    <li key={tx.id} className={`tx-item${confirming ? " is-confirming" : ""}`}>
+                    <li
+                      key={tx.id}
+                      className={`tx-item${confirming ? " is-confirming" : ""}${
+                        highlightId === tx.id ? " tx-item--highlight" : ""
+                      }`}
+                    >
                       <div className="tx-row">
                         <AppIconTile
                           icon={tx.icon || "wallet"}

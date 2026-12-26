@@ -188,6 +188,45 @@ export function FinanceProvider({ children, initialState, todayKey }) {
     return transaction;
   }, [today]);
 
+  // Insert a transaction that was already persisted by the server (receipt
+  // scanner RPC) without inventing a new id, so local state matches the DB row.
+  const adoptServerTransaction = useCallback((input) => {
+    if (!input || typeof input !== "object" || !input.id) return null;
+    const amount = Number(input.amount);
+    if (!Number.isFinite(amount) || amount <= 0) return null;
+    const categoryId = TRANSACTION_CATEGORIES[input.categoryId]
+      ? input.categoryId
+      : "lainnya";
+    const category = resolveTransactionCategory(categoryId);
+    const transaction = {
+      id: String(input.id),
+      name: String(input.name || input.merchantName || "Struk").trim(),
+      amount,
+      type: input.type === "income" ? "income" : "expense",
+      categoryId,
+      categoryLabel: input.categoryLabel || category.label,
+      icon: input.icon || category.icon,
+      tile: input.tile || category.tile,
+      date: input.date || today,
+      note: String(input.note || "").trim(),
+      ...(input.receiptScanId ? { receiptScanId: input.receiptScanId } : {}),
+      ...(input.merchantName ? { merchantName: input.merchantName } : {}),
+      ...(input.receiptNumber ? { receiptNumber: input.receiptNumber } : {}),
+      ...(input.paymentMethod ? { paymentMethod: input.paymentMethod } : {}),
+    };
+
+    setState((prev) => {
+      const exists = prev.transactions.some((tx) => tx.id === transaction.id);
+      const transactions = exists
+        ? prev.transactions.map((tx) =>
+            tx.id === transaction.id ? { ...tx, ...transaction } : tx
+          )
+        : [transaction, ...prev.transactions];
+      return { ...prev, transactions };
+    });
+    return transaction;
+  }, [today]);
+
   const deleteTransaction = useCallback((transactionId) => {
     setState((prev) => {
       const target = prev.transactions.find((tx) => tx.id === transactionId);
@@ -314,6 +353,7 @@ export function FinanceProvider({ children, initialState, todayKey }) {
       todayKey: today,
       hydrated,
       addTransaction,
+      adoptServerTransaction,
       deleteTransaction,
       deleteBill,
       toggleBillPaid,
@@ -326,6 +366,7 @@ export function FinanceProvider({ children, initialState, todayKey }) {
       today,
       hydrated,
       addTransaction,
+      adoptServerTransaction,
       deleteTransaction,
       deleteBill,
       toggleBillPaid,

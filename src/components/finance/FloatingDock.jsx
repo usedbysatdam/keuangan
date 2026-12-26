@@ -11,11 +11,13 @@ import {
   PiggyBank,
   Plus,
   ReceiptText,
+  ScanLine,
 } from "lucide-react";
 
 export default function FloatingDock({
   compact,
   onOpenCalendar,
+  onOpenScan,
   onAdd,
   onToggleCompact,
   onGoTab,
@@ -53,6 +55,13 @@ export default function FloatingDock({
       icon: ArrowLeftRight,
       tone: "coral",
       onClick: () => runAction(() => onAdd("transaction")),
+    },
+    {
+      id: "scan",
+      label: "Scan Struk",
+      icon: ScanLine,
+      tone: "teal",
+      onClick: () => runAction(() => onOpenScan?.()),
     },
     {
       id: "chat",

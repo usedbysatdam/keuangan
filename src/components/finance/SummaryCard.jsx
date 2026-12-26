@@ -1,9 +1,9 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, ScanLine } from "lucide-react";
 import { formatCommaNumber, formatRupiah } from "@/lib/utils/currency";
 
-export default function SummaryCard({ summary, hidden = false, onToggleHidden }) {
+export default function SummaryCard({ summary, hidden = false, onToggleHidden, onOpenScan }) {
   return (
     <section className="summary-card" aria-label="Ringkasan tagihan">
       <div className="summary-card__head">
@@ -26,6 +26,18 @@ export default function SummaryCard({ summary, hidden = false, onToggleHidden })
             </span>
           </div>
         </div>
+        {onOpenScan ? (
+          <button
+            type="button"
+            className="summary-scan-btn"
+            onClick={onOpenScan}
+            aria-label="Scan struk belanja"
+            title="Scan struk belanja"
+          >
+            <ScanLine aria-hidden="true" />
+            <span>Scan Struk</span>
+          </button>
+        ) : null}
         <button
           type="button"
           className="icon-btn icon-btn--surface summary-card__eye"

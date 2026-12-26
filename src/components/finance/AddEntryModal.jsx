@@ -14,6 +14,7 @@ import {
   Plus,
   ReceiptText,
   RefreshCw,
+  ScanLine,
   Sparkles,
   Wallet,
   X,
@@ -225,7 +226,13 @@ function createFormSession(key, initialMode, period, todayKey) {
   };
 }
 
-export default function AddEntryModal({ open, onClose, initialMode = "transaction", period }) {
+export default function AddEntryModal({
+  open,
+  onClose,
+  initialMode = "transaction",
+  period,
+  onOpenScan,
+}) {
   const { addTransaction, addBill, todayKey } = useFinance();
   const { toast } = useToast();
 
@@ -535,7 +542,7 @@ export default function AddEntryModal({ open, onClose, initialMode = "transactio
           </button>
         </div>
 
-        <div className="entry-mode entry-mode--3" role="tablist" aria-label="Jenis data yang ditambahkan">
+        <div className="entry-mode entry-mode--4" role="tablist" aria-label="Jenis data yang ditambahkan">
           <button
             type="button"
             role="tab"
@@ -565,6 +572,20 @@ export default function AddEntryModal({ open, onClose, initialMode = "transactio
           >
             <MessageSquareText aria-hidden="true" />
             Chat
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={false}
+            className="entry-mode__btn"
+            onClick={() => {
+              onClose();
+              onOpenScan?.();
+            }}
+            aria-label="Scan struk belanja"
+          >
+            <ScanLine aria-hidden="true" />
+            Scan
           </button>
         </div>
 
