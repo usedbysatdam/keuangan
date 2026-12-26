@@ -12,7 +12,6 @@ import {
   Gift,
   ListChecks,
   Plus,
-  ReceiptText,
   WalletCards,
   Zap,
 } from "lucide-react";
@@ -106,8 +105,7 @@ export default function DashboardPageClient() {
             Halo, {user.shortName}. <span>Mau bereskan apa hari ini?</span>
           </h1>
           <p className="dash-hero__desc">
-            Tagihan dan arus kasmu sudah tercatat. Modul belajar sudah aktif; tugas dan
-            hadiah menyusul di tahap berikutnya.
+            Tagihan dan arus kas tercatat. Belajar sudah aktif; tugas dan hadiah menyusul.
           </p>
         </div>
         <div className="dash-hero__actions">
@@ -115,9 +113,9 @@ export default function DashboardPageClient() {
             <WalletCards aria-hidden="true" />
             Kelola keuangan
           </Link>
-          <Link href="/finance" className="btn btn--ghost" aria-label="Langsung ke tagihan">
-            <ReceiptText aria-hidden="true" />
-            Lihat tagihan
+          <Link href="/learning" className="btn btn--ghost">
+            <BookOpen aria-hidden="true" />
+            Mulai belajar
           </Link>
         </div>
       </header>
@@ -301,10 +299,7 @@ export default function DashboardPageClient() {
               <ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <p className="dash-level__note">
-            XP dan streak masih berasal dari profil demo. Sinkronisasi akun hadir bersama fase
-            gamifikasi.
-          </p>
+          <p className="dash-level__note">XP dan streak masih data demo.</p>
         </section>
 
         <section className="dash-card dash-card--modules surface-card" aria-labelledby="dash-modules-title">
@@ -343,7 +338,6 @@ export default function DashboardPageClient() {
 
           <p className="dash-modules__note">
             {totalBills} tagihan dan {totalTransactions} transaksi tersimpan di perangkat ini.
-            Detail rencana tiap modul bisa dibuka dari daftar di atas.
           </p>
         </section>
       </div>

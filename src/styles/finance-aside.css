@@ -584,6 +584,14 @@
   .finance-page {
     padding-bottom: 86px;
   }
+
+  .app-shell--no-mobile-nav .finance-dock-wrap {
+    bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell--no-mobile-nav .finance-page {
+    padding-bottom: 0;
+  }
 }
 
 @media (max-width: 767px) {

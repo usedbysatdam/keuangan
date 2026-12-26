@@ -517,6 +517,10 @@
     padding: 20px 16px calc(var(--bottom-nav-h) + 42px + env(safe-area-inset-bottom));
   }
 
+  .app-shell--no-mobile-nav .app-content {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
   .mobile-nav {
     position: fixed;
     right: 0;

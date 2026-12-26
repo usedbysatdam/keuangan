@@ -193,7 +193,7 @@ export default function LearningPageClient({ todayKey }) {
           </span>
         </div>
         <p className="eyebrow">Modul belajar · {formatFullDate(todayKey)}</p>
-        <h1>Belajar terarah, bukan tumpukan materi.</h1>
+        <h1>Belajar terarah lewat sesi singkat.</h1>
         <p className="learning-hero__lead">
           Jalur belajar singkat seputar literasi keuangan, manajemen waktu, dan
           keterampilan kuliah. Setiap sesi selesai dalam 10–15 menit, lalu diuji dengan

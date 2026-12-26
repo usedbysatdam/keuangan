@@ -2,17 +2,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   Bell,
-  BookOpen,
   CalendarDays,
   Check,
-  CircleCheck,
   FlaskConical,
-  Gift,
   GraduationCap,
-  ListChecks,
   ShieldCheck,
   Sparkles,
-  Trophy,
   WalletCards,
   Zap,
 } from "lucide-react";
@@ -29,7 +24,7 @@ import { getDueMeta, getMonthKey, toDateKey } from "@/lib/utils/date";
 export const metadata = {
   title: { absolute: "EDUCRAZY — Belajar, atur keuangan, raih reward" },
   description:
-    "EDUCRAZY menyatukan keuangan pribadi, belajar, produktivitas, dan gamifikasi untuk pelajar. Modul keuangan sudah aktif dan bisa dicoba langsung.",
+    "EDUCRAZY menyatukan keuangan pribadi, belajar, produktivitas, dan gamifikasi untuk pelajar. Modul keuangan dan belajar sudah aktif.",
 };
 
 export const dynamic = "force-dynamic";
@@ -37,53 +32,63 @@ export const dynamic = "force-dynamic";
 const FEATURES = [
   {
     key: "finance",
-    status: "Aktif sekarang",
+    status: "Aktif",
     statusTone: "success",
     icon: "wallet",
     tile: "white-green",
     title: "Keuangan pribadi",
-    text: "Tagihan berwarna, ringkasan sisa pembayaran, transaksi, anggaran, laporan, dan kalender jatuh tempo.",
-    points: ["Tandai lunas sekali ketuk", "Anggaran otomatis dari transaksi", "Data tersimpan di perangkat"],
+    text: "Tagihan, anggaran, dan laporan dalam satu halaman.",
+    points: ["Tandai lunas sekali ketuk", "Data tersimpan di perangkat"],
+    href: "/finance",
+    cta: "Buka keuangan",
   },
   {
     key: "learning",
-    status: "Tahap berikutnya",
-    statusTone: "muted",
+    status: "Aktif",
+    statusTone: "success",
     icon: "graduation-cap",
     tile: "soft-blue",
     title: "Belajar terarah",
-    text: "Materi singkat literasi keuangan dan manajemen waktu, lengkap dengan kuis serta target mingguan.",
-    points: ["Sesi 10–15 menit", "Kuis & pengulangan", "Target mingguan"],
+    text: "Sesi singkat literasi keuangan dan manajemen waktu.",
+    points: ["Sesi 10–15 menit", "Kuis & target mingguan"],
+    href: "/learning",
+    cta: "Buka belajar",
   },
   {
     key: "productivity",
-    status: "Tahap berikutnya",
+    status: "Segera",
     statusTone: "muted",
     icon: "list-checks",
     tile: "soft-teal",
     title: "Produktivitas",
-    text: "Daftar tugas, blok jadwal, dan pengingat Telegram agar deadline kuliah tidak menumpuk.",
-    points: ["Tugas & prioritas", "Jadwal mingguan", "Pengingat Telegram"],
+    text: "Tugas dan jadwal kuliah yang tidak menumpuk.",
+    points: ["Prioritas tugas", "Pengingat Telegram"],
+    href: "/productivity",
+    cta: "Lihat rencana",
   },
   {
     key: "rewards",
-    status: "Tahap berikutnya",
+    status: "Segera",
     statusTone: "muted",
     icon: "gift",
     tile: "soft-orange",
     title: "Hadiah & XP",
-    text: "XP dihitung dari kebiasaan nyata, ditemani streak, lencana, dan hadiah yang membangun.",
-    points: ["XP transparan", "Streak harian", "Koleksi lencana"],
+    text: "XP dan streak dari kebiasaan nyata.",
+    points: ["XP dari aktivitas", "Koleksi lencana"],
+    href: "/rewards",
+    cta: "Lihat rencana",
   },
   {
     key: "privacy",
-    status: "Rencana fase akun",
+    status: "Rencana",
     statusTone: "muted",
     icon: "shield-check",
     tile: "soft-navy",
-    title: "Akun & privasi",
-    text: "Login dan sinkronisasi memakai Supabase Auth dan PostgreSQL dengan Row Level Security per pengguna.",
-    points: ["Data terisolasi per akun", "RLS di tabel privat", "Sinkron antar perangkat"],
+    title: "Akun & sinkronisasi",
+    text: "Login dan sinkron data antar perangkat.",
+    points: ["Data per akun", "Sinkron antar perangkat"],
+    href: "/settings",
+    cta: "Buka pengaturan",
   },
 ];
 
@@ -91,22 +96,20 @@ const STEPS = [
   {
     number: "01",
     title: "Catat keuanganmu",
-    text: "Tambahkan tagihan dan transaksi. Ringkasan, anggaran, dan laporan langsung ikut terbarui.",
+    text: "Tambahkan tagihan dan transaksi. Ringkasan, anggaran, dan laporan langsung ikut berubah.",
     status: "Aktif di demo",
     active: true,
   },
   {
     number: "02",
     title: "Bangun ritme belajar & tugas",
-    text: "Sesi belajar singkat dan daftar tugas yang realistis menjaga fokus tetap terarah.",
-    status: "Tahap berikutnya",
+    text: "Sesi belajar singkat dan daftar tugas menjaga fokus tetap terarah.",
     active: false,
   },
   {
     number: "03",
     title: "Kumpulkan XP & hadiah",
-    text: "Kebiasaan yang konsisten memberi XP, streak, dan lencana—bukan angka palsu.",
-    status: "Tahap berikutnya",
+    text: "Kebiasaan yang konsisten memberi XP, streak, dan lencana.",
     active: false,
   },
 ];
@@ -161,23 +164,22 @@ export default function MarketingPage() {
                 Belajar fokus. Uang <span className="lp-highlight">tertata</span>. Progres terlihat.
               </h1>
               <p className="lp-hero__lead">
-                EDUCRAZY menyatukan catatan keuangan, kebiasaan belajar, dan produktivitas dalam
-                satu ruang yang tenang. Mulai dari tagihanmu hari ini—modul lain menyusul tanpa
-                janji kosong.
+                Catat tagihan, rapikan uang, bangun kebiasaan belajar. Mulai dari keuangan minggu
+                ini.
               </p>
               <div className="lp-hero__actions">
                 <Link href="/dashboard" className="btn btn--primary">
-                  Coba demo gratis
+                  Coba demo
                   <ArrowRight aria-hidden="true" />
                 </Link>
                 <Link href="/finance" className="btn btn--ghost">
                   <WalletCards aria-hidden="true" />
-                  Lihat halaman keuangan
+                  Lihat keuangan
                 </Link>
               </div>
               <p className="lp-hero__note">
                 <Check aria-hidden="true" />
-                Tanpa daftar · data demo tersimpan di perangkatmu sendiri
+                Tanpa daftar · data tersimpan di perangkatmu
               </p>
             </div>
 
@@ -266,38 +268,17 @@ export default function MarketingPage() {
               </div>
             </div>
           </div>
-
-          <div className="lp-container">
-            <ul className="lp-status-row" aria-label="Status modul saat ini">
-              <li className="is-active">
-                <CircleCheck aria-hidden="true" />
-                Fondasi & keuangan: aktif di demo
-              </li>
-              <li>
-                <BookOpen aria-hidden="true" />
-                Belajar: tahap berikutnya
-              </li>
-              <li>
-                <ListChecks aria-hidden="true" />
-                Produktivitas: tahap berikutnya
-              </li>
-              <li>
-                <Trophy aria-hidden="true" />
-                Hadiah & XP: tahap berikutnya
-              </li>
-            </ul>
-          </div>
         </section>
 
         {/* Finance showcase ------------------------------------------ */}
         <section className="lp-section" id="keuangan">
           <div className="lp-container lp-showcase">
             <div className="lp-showcase__copy">
-              <p className="eyebrow">Keuangan pribadi · sudah aktif</p>
+              <p className="eyebrow">Keuangan pribadi</p>
               <h2>Tagihan rapi. Keputusan lebih tenang.</h2>
               <p className="lp-section__lead">
-                Halaman keuangan sudah berfungsi penuh dengan data contoh yang mirip kebutuhan
-                mahasiswa: kos, internet, listrik, langganan, dan gaya hidup.
+                Halaman keuangan sudah bisa dipakai dengan data contoh khas mahasiswa: kos,
+                internet, listrik, dan langganan.
               </p>
 
               <ul className="lp-check-list">
@@ -307,7 +288,7 @@ export default function MarketingPage() {
                   </span>
                   <div>
                     <strong>Ringkasan sekali lihat</strong>
-                    <p>Total, sudah lunas, sisa tagihan, dan persentase lunas dengan angka tabular.</p>
+                    <p>Total, sudah lunas, sisa tagihan, dan persentase lunas.</p>
                   </div>
                 </li>
                 <li>
@@ -315,8 +296,8 @@ export default function MarketingPage() {
                     <Check aria-hidden="true" />
                   </span>
                   <div>
-                    <strong>Kartu tagihan berwarna dengan app-icon tile</strong>
-                    <p>Tiap kategori punya warna dan ikon sendiri. Ketuk lencana waktu untuk lunas.</p>
+                    <strong>Tagihan berwarna dan mudah dikenali</strong>
+                    <p>Tiap kategori punya warna dan ikon. Ketuk status untuk menandai lunas.</p>
                   </div>
                 </li>
                 <li>
@@ -324,8 +305,8 @@ export default function MarketingPage() {
                     <Check aria-hidden="true" />
                   </span>
                   <div>
-                    <strong>Transaksi, anggaran, dan laporan saling terhubung</strong>
-                    <p>Melunasi tagihan otomatis mencatat pengeluaran. Anggaran dan grafik ikut bergerak.</p>
+                    <strong>Transaksi, anggaran, dan laporan terhubung</strong>
+                    <p>Melunasi tagihan otomatis tercatat sebagai pengeluaran.</p>
                   </div>
                 </li>
                 <li>
@@ -334,13 +315,13 @@ export default function MarketingPage() {
                   </span>
                   <div>
                     <strong>Tampilan bulanan atau mingguan</strong>
-                    <p>Ganti rentang, urutkan tagihan, buka kalender jatuh tempo, dan tambah data baru.</p>
+                    <p>Ganti rentang, urutkan tagihan, dan buka kalender jatuh tempo.</p>
                   </div>
                 </li>
               </ul>
 
               <Link href="/finance" className="btn btn--primary">
-                Coba halaman keuangan
+                Buka keuangan
                 <ArrowRight aria-hidden="true" />
               </Link>
             </div>
@@ -408,7 +389,7 @@ export default function MarketingPage() {
                   </span>
                   <span>
                     <Bell />
-                    Kalender & pengingat siap dipakai
+                    Kalender jatuh tempo
                   </span>
                 </div>
               </div>
@@ -421,10 +402,10 @@ export default function MarketingPage() {
           <div className="lp-container">
             <div className="lp-section__head">
               <p className="eyebrow">Satu ruang, empat kebiasaan</p>
-              <h2>Dibangun bertahap, jujur soal status.</h2>
+              <h2>Mulai dari keuangan, tumbuh bertahap.</h2>
               <p className="lp-section__lead">
-                Tidak ada tombol yang berpura-pura berfungsi. Yang sudah aktif bisa langsung
-                dipakai; yang belum, ditandai jelas sebagai rencana.
+                Fitur bertanda Aktif bisa langsung dipakai. Fitur bertanda Segera masih
+                disiapkan.
               </p>
             </div>
 
@@ -454,32 +435,10 @@ export default function MarketingPage() {
                       </li>
                     ))}
                   </ul>
-                  {feature.key === "finance" ? (
-                    <Link href="/finance" className="text-link lp-feature__link">
-                      Buka sekarang
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  ) : feature.key === "learning" ? (
-                    <Link href="/learning" className="text-link lp-feature__link">
-                      Lihat rencana modul
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  ) : feature.key === "productivity" ? (
-                    <Link href="/productivity" className="text-link lp-feature__link">
-                      Lihat rencana modul
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  ) : feature.key === "rewards" ? (
-                    <Link href="/rewards" className="text-link lp-feature__link">
-                      Lihat rencana modul
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  ) : (
-                    <Link href="/settings" className="text-link lp-feature__link">
-                      Buka pengaturan
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  )}
+                  <Link href={feature.href} className="text-link lp-feature__link">
+                    {feature.cta}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
                 </article>
               ))}
             </div>
@@ -491,7 +450,7 @@ export default function MarketingPage() {
           <div className="lp-container">
             <div className="lp-section__head">
               <p className="eyebrow">Alur sederhana</p>
-              <h2>Tiga langkah, dikerjakan bertahap.</h2>
+              <h2>Tiga langkah, mulai dari keuangan.</h2>
             </div>
 
             <ol className="lp-steps">
@@ -499,9 +458,9 @@ export default function MarketingPage() {
                 <li className={`lp-step${step.active ? " is-active" : ""}`} key={step.number}>
                   <div className="lp-step__top">
                     <span className="lp-step__number tabular">{step.number}</span>
-                    <span className={`pill ${step.active ? "pill--success" : "pill--muted"}`}>
-                      {step.status}
-                    </span>
+                    {step.status ? (
+                      <span className="pill pill--success">{step.status}</span>
+                    ) : null}
                   </div>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
@@ -516,21 +475,21 @@ export default function MarketingPage() {
           <div className="lp-container">
             <div className="lp-cta">
               <div className="lp-cta__copy">
-                <p className="eyebrow">Mulai tanpa risiko</p>
+                <p className="eyebrow">Tanpa daftar</p>
                 <h2>Mulai dari tagihanmu hari ini.</h2>
                 <p>
-                  Buka demo, tandai satu tagihan lunas, dan lihat ringkasan, anggaran, serta
-                  laporan ikut berubah. Semua tersimpan di perangkatmu.
+                  Tandai satu tagihan lunas dan lihat ringkasan, anggaran, serta laporan ikut
+                  berubah. Semua tersimpan di perangkatmu.
                 </p>
               </div>
               <div className="lp-cta__actions">
                 <Link href="/dashboard" className="btn lp-btn--light">
-                  Buka dasbor
+                  Coba demo
                   <ArrowRight aria-hidden="true" />
                 </Link>
                 <Link href="/finance" className="btn lp-btn--outline">
                   <WalletCards aria-hidden="true" />
-                  Langsung ke keuangan
+                  Lihat keuangan
                 </Link>
               </div>
             </div>
@@ -549,10 +508,7 @@ export default function MarketingPage() {
                 EDUCRAZY<em>.</em>
               </span>
             </Link>
-            <p>
-              Ruang pribadi untuk keuangan, belajar, produktivitas, dan hadiah pelajar. Demo fase
-              fondasi dan keuangan.
-            </p>
+            <p>Ruang pribadi untuk keuangan, belajar, produktivitas, dan hadiah pelajar.</p>
           </div>
           <nav className="lp-footer__links" aria-label="Tautan footer">
             <Link href="/dashboard">Dasbor</Link>
@@ -566,7 +522,7 @@ export default function MarketingPage() {
           <span>EDUCRAZY · Demo lokal tanpa akun</span>
           <span>
             <FlaskConical aria-hidden="true" />
-            Fase 1 & 2 aktif · Fase berikutnya segera
+            Keuangan & belajar aktif · Modul lain menyusul
           </span>
         </div>
       </footer>

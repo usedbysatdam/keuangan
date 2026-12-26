@@ -12,13 +12,14 @@ import { getPageMeta } from "./nav-config";
 export default function AppShell({ children }) {
   const pathname = usePathname();
   const meta = getPageMeta(pathname);
+  const hideMobileNav = pathname === "/finance";
 
   return (
     <MotionConfig reducedMotion="user">
       <a href="#konten-utama" className="skip-link">
         Lewati ke konten
       </a>
-      <div className="app-shell">
+      <div className={`app-shell${hideMobileNav ? " app-shell--no-mobile-nav" : ""}`}>
         <Sidebar />
         <div className="app-main">
           <Topbar meta={meta} />
@@ -26,7 +27,7 @@ export default function AppShell({ children }) {
             <PageTransition>{children}</PageTransition>
           </main>
         </div>
-        <MobileNav />
+        {hideMobileNav ? null : <MobileNav />}
         <ScrollRevealInit />
       </div>
     </MotionConfig>
